@@ -1,0 +1,66 @@
+  <!DOCTYPE html>
+  <html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="particles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="tsparticles"></div>
+    <div class="auth-wrapper">
+      <div class="login-box">
+        <div class="icon">📝</div>
+        <h2>Đăng ký tài khoản</h2>
+<br>
+        <form id="registerForm">
+          <!-- Email input -->
+          <div class="form-group">
+            <input type="email" id="rg-email" placeholder="Nhập Gmail" required />
+          </div>
+
+          <!-- Password input -->
+          <div class="form-group">
+            <input type="password" id="rg-password" placeholder="Nhập mật khẩu" required />
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="submit-btn">Đăng ký</button>
+        </form>
+
+        <!-- Link chuyển sang login -->
+        <p class="switch-page">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      </div>
+    </div>
+
+    <script src="regis.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <script>
+    tsParticles.load("tsparticles", {
+      fullScreen: { enable: true, zIndex: -1 },
+      background: { color: "#0d47a1" },
+      particles: {
+        number: { value: 80 },
+        color: { value: "#ffffff" },
+        links: {
+          enable: true,
+          color: "#ffffff",
+          distance: 150,
+          opacity: 0.4,
+          width: 1
+        },
+        move: { enable: true, speed: 2 },
+        size: { value: { min: 1, max: 5 } },
+        opacity: { value: 0.5 }
+      },
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: "repulse" }
+        }
+      }
+    });
+  </script>
+
+  </body>
+  </html>

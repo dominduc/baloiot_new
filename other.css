@@ -1,0 +1,711 @@
+/* === GIAO DIỆN CƠ BẢN === */
+body {
+  background-color: #e1ebf7;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.navbar .nav-link.active {
+  color: #0d6efd !important;
+  font-weight: 600;
+}
+
+main, .grid-utilities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* Section box chung */
+section, .utility-box, .subpage {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+section:hover, .utility-box:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #2d3a4a;
+}
+
+/* Textarea, input, list, note, modal, music, ... giữ lại các style đặc thù ở đây */
+#note-text { resize: vertical; min-height: 120px; }
+#mindmap-canvas { width: 100%; height: 280px; background: #fefefe; border: 1px dashed #ccc; border-radius: 8px; }
+#todo-list li { margin-bottom: 8px; }
+.resizable { position: relative; resize: both; overflow: auto; min-width: 200px; min-height: 150px; max-width: 100%; max-height: 100%; }
+.utility-box { min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+.hidden { display: none !important; }
+#subpage-mindmap { max-width: 1000px; margin: auto; }
+.mindmap-wrapper { width: 100%; max-width: 1280px; margin: 0 auto; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06); border-radius: 12px; overflow: hidden; }
+.mindmap-frame { width: 100%; height: 650px; border: none; display: block; }
+#todo-list-page { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.note-item { border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative; display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s ease; }
+.note-item:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+.note-content { font-size: 0.95rem; line-height: 1.4; color: #333; word-break: break-word; }
+.note-item img { max-width: 120px; max-height: 80px; object-fit: cover; border-radius: 6px; margin-top: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid #ccc; }
+.note-controls { margin-top: 8px; text-align: right; position: absolute; top: 10px; right: 10px; }
+.note-controls button { border: none; background: #f44336; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: background-color 0.2s ease; }
+.note-controls button:hover { background-color: #d32f2f; }
+
+/* Modal ảnh */
+.modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+.modal-content { max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.2); background: #fff; }
+.modal-close { position: absolute; top: 10px; right: 20px; color: white; font-size: 28px; cursor: pointer; }
+.modal.show { display: flex !important; }
+
+/* Music, task, ... giữ lại các style đặc thù ở đây */
+#music-list { max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 8px; padding: 10px; background-color: #fafafa; }
+#music-list li { cursor: pointer; transition: background-color 0.2s ease; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; background-color: #fff; }
+#music-list li:hover { background-color: #f0f8ff; }
+.music-controls { gap: 16px; flex-wrap: wrap; }
+#audio-player { width: 100%; max-width: 100%; border-radius: 8px; margin-top: 12px; }
+
+/* === DARK MODE GỘP === */
+body.dark {
+  background-color: #1e1e1e;
+  color: #fff;
+}
+body.dark section,
+body.dark .utility-box,
+body.dark .subpage,
+body.dark .note-item {
+  background-color: #2b2b2b;
+  color: #fff;
+  border-color: #555;
+  box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+}
+body.dark .section-title,
+body.dark .section-title i,
+body.dark .section-title span {
+  color: #f1f1f1 !important;
+}
+body.dark input,
+body.dark textarea,
+body.dark #music-player,
+body.dark #todo-list,
+body.dark .modal-content {
+  background-color: #3a3a3a;
+  color: #fff;
+  border: 1px solid #555;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+  color: #bbb;
+}
+body.dark .note-item img {
+  filter: brightness(0.9);
+  border: 1px solid #555;
+}
+body.dark .modal-content {
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  background-color: #1a1a1a;
+}
+
+/* Viền ảnh ghi chú (nếu có) */
+body.dark .note-item img {
+  border: 1px solid #555;
+  filter: brightness(0.95);
+}
+
+
+body.dark #task-planner {
+  background-color: #2b2b2b;
+  color: #fff;
+}
+
+#task-list {
+  list-style: none;
+  padding-left: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background-color: #f8f9fa;
+  border: 1px solid #ccc;
+}
+
+body.dark .task-item {
+  background-color: #3a3a3a;
+  border-color: #555;
+}
+
+.task-item.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-date {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.task-controls button {
+  margin-left: 8px;
+}
+
+
+body.dark #task-planner {
+  background-color: #2b2b2b;
+  color: #fff;
+}
+
+#task-list {
+  list-style: none;
+  padding-left: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background-color: #f8f9fa;
+  border: 1px solid #ccc;
+}
+
+body.dark .task-item {
+  background-color: #3a3a3a;
+  border-color: #555;
+}
+
+.task-item.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-date {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.task-controls button {
+  margin-left: 8px;
+}
+
+.modal.show {
+  display: flex !important;
+}
+
+#music-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#music-list li {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#music-list li:hover {
+  background-color: #f0f8ff;
+}
+
+#music-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#audio-player {
+  width: 100%;
+  max-width: 500px;
+}
+
+
+
+
+
+
+/* Cải tiến ghi chú */
+.note-item {
+  position: relative;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease;
+}
+
+.note-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.note-content {
+  font-size: 1rem;
+  color: #333;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.note-item img {
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.note-item img:hover {
+  filter: brightness(1.05);
+}
+
+/* Nút xoá nằm nổi bên trong */
+.note-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.note-controls button {
+  border: none;
+  background: #f44336;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: background-color 0.2s ease;
+}
+
+.note-controls button:hover {
+  background-color: #d32f2f;
+}
+
+/* Responsive grid cho danh sách */
+#todo-list-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+
+
+
+
+/* --- Trình phát nhạc --- */
+#subpage-music {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#music-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #fafafa;
+}
+
+#music-list li {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background-color: #fff;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+#music-list li:hover {
+  background-color: #f0f8ff;
+}
+
+.music-controls {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#audio-player {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Dark mode cho trình nghe nhạc */
+body.dark #music-list {
+  background-color: #2a2a2a;
+  border-color: #444;
+}
+
+body.dark #music-list li {
+  background-color: #3a3a3a;
+  color: #fff;
+}
+
+body.dark #music-list li:hover {
+  background-color: #444;
+}
+
+body.dark .music-controls input[type="range"] {
+  background-color: #444;
+}
+
+body.dark #audio-player {
+  background-color: #222;
+}
+
+
+.music-card {
+  max-width: 100%;
+}
+
+
+#music-wave .bar {
+  width: 4px;
+  height: 10px;
+  background: #0d6efd;
+  animation: pulse 1s infinite ease-in-out;
+}
+
+#music-wave .bar:nth-child(1) { animation-delay: 0s; }
+#music-wave .bar:nth-child(2) { animation-delay: 0.1s; }
+#music-wave .bar:nth-child(3) { animation-delay: 0.2s; }
+#music-wave .bar:nth-child(4) { animation-delay: 0.3s; }
+#music-wave .bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 100% { height: 10px; }
+  50% { height: 20px; }
+}
+
+/* Mặc định đứng yên */
+#music-wave .bar {
+  animation: none;
+}
+
+/* Khi nhạc phát */
+#music-wave.active .bar {
+  animation: pulse 1s infinite ease-in-out;
+}
+
+#music-wave.active .bar:nth-child(1) { animation-delay: 0s; }
+#music-wave.active .bar:nth-child(2) { animation-delay: 0.1s; }
+#music-wave.active .bar:nth-child(3) { animation-delay: 0.2s; }
+#music-wave.active .bar:nth-child(4) { animation-delay: 0.3s; }
+#music-wave.active .bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.8); }
+}
+
+/* Nâng cấp box tiện ích */
+.upgraded-box {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(60,60,100,0.10), 0 1.5px 4px 0 rgba(60,60,100,0.08);
+  padding: 28px 22px 22px 22px;
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+  min-height: 220px;
+}
+.upgraded-box:hover {
+  box-shadow: 0 8px 32px 0 rgba(60,60,100,0.18), 0 3px 8px 0 rgba(60,60,100,0.12);
+  transform: translateY(-2px) scale(1.01);
+  z-index: 2;
+}
+.utility-header {
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.utility-icon {
+  font-size: 2.1rem;
+  line-height: 1;
+  color: #4f8cff;
+  filter: drop-shadow(0 2px 6px rgba(79,140,255,0.12));
+}
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d3a4a;
+  letter-spacing: 0.01em;
+}
+.utility-textarea {
+  min-height: 90px;
+  border-radius: 12px;
+  border: 1.5px solid #e3e8f0;
+  background: #f8fafc;
+  font-size: 1.08rem;
+  padding: 12px 14px;
+  box-shadow: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+.utility-textarea:focus {
+  border-color: #4f8cff;
+  box-shadow: 0 0 0 2px rgba(79,140,255,0.10);
+  background: #fff;
+}
+@media (max-width: 768px) {
+  .upgraded-box {
+    padding: 18px 8px 14px 8px;
+    min-height: 140px;
+  }
+  .utility-icon {
+    font-size: 1.5rem;
+  }
+  .section-title {
+    font-size: 1.08rem;
+  }
+  .utility-textarea {
+    font-size: 0.98rem;
+    padding: 8px 8px;
+  }
+}
+
+/* Nâng cấp giao diện setting */
+.upgraded-setting-btn {
+  border-radius: 18px !important;
+  box-shadow: 0 4px 24px 0 rgba(60,60,100,0.10), 0 1.5px 4px 0 rgba(60,60,100,0.08);
+  transition: box-shadow 0.18s, transform 0.18s;
+  background: #fff;
+  font-size: 1.08rem;
+}
+.upgraded-setting-btn:hover {
+  box-shadow: 0 8px 32px 0 rgba(60,60,100,0.18), 0 3px 8px 0 rgba(60,60,100,0.12);
+  transform: translateY(-2px) scale(1.01);
+  z-index: 2;
+}
+.setting-input {
+  border-radius: 12px !important;
+  border: 1.5px solid #e3e8f0;
+  background: #f8fafc;
+  font-size: 1.08rem;
+  padding: 10px 14px;
+  box-shadow: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.setting-input:focus {
+  border-color: #4f8cff;
+  box-shadow: 0 0 0 2px rgba(79,140,255,0.10);
+  background: #fff;
+}
+.setting-list .list-group-item {
+  border-radius: 8px;
+  margin-bottom: 4px;
+  background: #f8fafc;
+  border: 1px solid #e3e8f0;
+  font-size: 1rem;
+}
+.setting-messages {
+  background: #f8fafc !important;
+  border-radius: 12px !important;
+  font-size: 0.98rem;
+}
+.card {
+  border-radius: 18px !important;
+  box-shadow: 0 4px 24px 0 rgba(60,60,100,0.10), 0 1.5px 4px 0 rgba(60,60,100,0.08);
+  border: none !important;
+}
+@media (max-width: 768px) {
+  .upgraded-setting-btn {
+    font-size: 0.98rem;
+    padding: 1.1rem 0.5rem;
+  }
+  .card {
+    padding: 1.1rem 0.5rem !important;
+  }
+}
+
+body.dark .navbar.bg-white {
+  background: #23272f !important;
+}
+body.dark .navbar {
+  box-shadow: 0 2px 8px rgba(20,20,30,0.18);
+}
+body.dark .navbar-brand {
+  color: #f8fafd !important;
+}
+body.dark .navbar .nav-link {
+  color: #fff !important;
+}
+body.dark .navbar .nav-link.active {
+  font-weight: 600;
+  color: #4f8cff !important;
+}
+
+/* Nâng cấp giao diện cho việc cần làm (todo/note) */
+#subpage-note {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(60,60,100,0.10), 0 1.5px 4px 0 rgba(60,60,100,0.08);
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+}
+#subpage-note .section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #4f8cff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+#task-form .form-control {
+  border-radius: 12px;
+  border: 1.5px solid #e3e8f0;
+  background: #f8fafc;
+  font-size: 1.08rem;
+  padding: 10px 14px;
+  margin-bottom: 0.7rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#task-form .form-control:focus {
+  border-color: #4f8cff;
+  box-shadow: 0 0 0 2px rgba(79,140,255,0.10);
+  background: #fff;
+}
+#task-form .btn-primary {
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.08rem;
+  padding: 10px 0;
+  margin-top: 0.2rem;
+  box-shadow: 0 2px 8px rgba(60,60,100,0.08);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+#task-form .btn-primary:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 16px rgba(60,60,100,0.12);
+}
+#task-filter .form-select {
+  border-radius: 10px;
+  border: 1.5px solid #e3e8f0;
+  background: #f8fafc;
+  font-size: 1.05rem;
+  padding: 8px 12px;
+  transition: border-color 0.2s;
+  max-width: 220px;
+}
+#task-filter .form-select:focus {
+  border-color: #4f8cff;
+  background: #fff;
+}
+#task-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(60,60,100,0.06);
+  border: 1.5px solid #e3e8f0;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 1.08rem;
+  transition: box-shadow 0.18s, background 0.18s;
+}
+.task-item.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+  background: #e3e8f0;
+}
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.task-date {
+  font-size: 0.95rem;
+  color: #888;
+  margin-left: 0.7rem;
+}
+.task-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-controls button {
+  border: none;
+  background: #f44336;
+  color: #fff;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  transition: background 0.18s;
+}
+.task-controls button:hover {
+  background: #d32f2f;
+}
+@media (max-width: 600px) {
+  #subpage-note {
+    /* Không cần thu nhỏ lại trên mobile */
+    padding: 2.5rem 2.5rem 2rem 2.5rem;
+    border-radius: 18px;
+  }
+  .task-item {
+    font-size: 0.98rem;
+    padding: 8px 8px;
+  }
+}
+/* Darkmode cho todo/note */
+body.dark #subpage-note {
+  background: #23272f;
+  color: #f8fafd;
+  box-shadow: 0 4px 24px 0 rgba(20,20,30,0.22), 0 1.5px 4px 0 rgba(20,20,30,0.18);
+}
+body.dark #subpage-note .section-title {
+  color: #f3f6fa;
+}
+body.dark #task-form .form-control,
+body.dark #task-filter .form-select {
+  background: #2b2b2b;
+  color: #fff;
+  border-color: #555;
+}
+body.dark #task-form .form-control:focus,
+body.dark #task-filter .form-select:focus {
+  background: #23272f;
+  border-color: #4f8cff;
+}
+body.dark .task-item {
+  background: #2b2b2b;
+  border-color: #555;
+  color: #fff;
+}
+body.dark .task-item.done {
+  background: #23272f;
+  color: #bbb;
+}
+body.dark .task-date {
+  color: #aaa;
+}
+body.dark .task-controls button {
+  background: #f44336;
+  color: #fff;
+}
+body.dark .task-controls button:hover {
+  background: #d32f2f;
+}

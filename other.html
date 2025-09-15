@@ -1,0 +1,231 @@
+  <!DOCTYPE html>
+  <html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Trang Khác</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="other.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  </head>
+  <body>
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🎒 Balo Thông Minh IoT</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="setting.html">Cài đặt</a></li>
+          <li class="nav-item"><a class="nav-link active" href="other.html">Khác</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <!-- Content -->
+    <div class="container mt-4">
+      <h3 class="mb-4">🔧 Tiện ích mở rộng</h3>
+
+  <main class="grid-utilities">
+    <section id="mindmap-section" class="utility-box upgraded-box mb-4">
+      <div class="utility-header d-flex align-items-center justify-content-center mb-2">
+        <span class="utility-icon me-2">🧠</span>
+        <h5 class="section-title mb-0">Sơ đồ tư duy</h5>
+      </div>
+      <textarea id="mindmap-text" class="form-control utility-textarea" placeholder="Bấm vào để xem thêm..."></textarea>
+    </section>
+
+    <section id="todo-section" class="utility-box upgraded-box mb-4">
+      <div class="utility-header d-flex align-items-center justify-content-center mb-2">
+        <span class="utility-icon me-2">📝</span>
+        <h5 class="section-title mb-0">Ghi chú</h5>
+      </div>
+      <textarea id="todo-text" class="form-control utility-textarea" placeholder="Nhập ghi chú..."></textarea>
+    </section>
+
+    <section id="note-section" class="utility-box upgraded-box mb-4">
+      <div class="utility-header d-flex align-items-center justify-content-center mb-2">
+        <span class="utility-icon me-2">✅</span>
+        <h5 class="section-title mb-0">Việc cần làm</h5>
+      </div>
+      <textarea id="note-text" class="form-control utility-textarea" placeholder="Nhập nhiệm vụ..."></textarea>
+    </section>
+    
+    <section id="music-section" class="utility-box upgraded-box mb-4">
+      <div class="utility-header d-flex align-items-center justify-content-center mb-2">
+        <span class="utility-icon me-2">🎵</span>
+        <h5 class="section-title mb-0">Nghe nhạc</h5>
+      </div>
+      <!-- Nút thu nhỏ -->
+
+      <!-- Mini control panel -->
+      <div id="music-mini-controls" class="d-flex align-items-center justify-content-between px-3 py-2 rounded-4 shadow border bg-light flex-wrap gap-2" style="display: none; min-height: 56px;">
+        <!-- Sóng nhạc động -->
+        <div id="music-wave" class="d-flex align-items-end gap-1 me-2" style="height: 28px;">
+          <div class="bar bg-primary rounded-1" style="width:4px; height:16px; transition:height 0.2s;"></div>
+          <div class="bar bg-primary rounded-1" style="width:4px; height:10px; transition:height 0.2s;"></div>
+          <div class="bar bg-primary rounded-1" style="width:4px; height:22px; transition:height 0.2s;"></div>
+          <div class="bar bg-primary rounded-1" style="width:4px; height:14px; transition:height 0.2s;"></div>
+          <div class="bar bg-primary rounded-1" style="width:4px; height:18px; transition:height 0.2s;"></div>
+        </div>
+        <!-- Tên bài hát -->
+        <div id="mini-song-name" class="mx-3 text-truncate fw-semibold text-primary-emphasis" style="max-width: 160px; font-size:1rem;">Chọn bài hát</div>
+        <!-- Nút điều khiển -->
+        <div class="btn-group btn-group-sm flex-nowrap" role="group">
+          <button class="btn btn-outline-secondary rounded-circle border-0" style="width:36px; height:36px;" onclick="prevSong()"><i class="bi bi-skip-start-fill"></i></button>
+          <button class="btn btn-outline-primary rounded-circle border-0 mx-1" id="mini-play-btn" style="width:36px; height:36px;" onclick="toggleMiniPlay()"><i class="bi bi-pause-fill"></i></button>
+          <button class="btn btn-outline-secondary rounded-circle border-0" style="width:36px; height:36px;" onclick="nextSong()"><i class="bi bi-skip-end-fill"></i></button>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- trang phụ -->
+
+  <!-- Trang phụ: Việc cần làm -->
+  <!-- Subpage chứa nút và ghi chú -->
+  <div id="subpage-todo" class="subpage hidden d-flex flex-column">
+    <!-- Nội dung chính -->
+    <div class="flex-grow-1">
+      <h4>📝 Ghi chú</h4>                          <!-- cái này dùng todolist.js -->
+      <!-- Form -->
+      <div class="mb-3">
+        <textarea id="new-note" class="form-control mb-2" rows="3" placeholder="Nhập ghi chú..."></textarea>
+        <input type="file" id="note-image" accept="image/*" class="form-control mb-2">
+        <button class="btn btn-primary" onclick="addNote()">➕ Thêm ghi chú</button>
+      </div>
+      <ul id="todo-list-page" class="list-group"></ul>
+    </div>
+    <!-- Nút quay lại ở dưới cùng -->
+    <div class="mt-4">
+      <button class="btn btn-secondary" onclick="goBack()">⬅ Quay lại trang chủ</button>
+    </div>
+  </div>
+
+
+
+
+  <!-- Trang phụ: Ghi chú -->
+  <section id="subpage-note" class="subpage hidden">
+    <h5 class="section-title">✅ Việc cần làm</h5>
+    <form id="task-form" class="mb-3">
+      <input type="text" id="task-input" class="form-control mb-2" placeholder="Nhập việc cần làm..." />
+      <input type="date" id="task-date" class="form-control mb-2" />
+      <button type="submit" class="btn btn-primary w-100">Thêm</button>
+    </form>
+                                            <!-- cái này dùng notes.js -->
+    <div id="task-filter" class="mb-3">
+      <select class="form-select" onchange="filterTasks(this.value)">
+        <option value="all">Tất cả</option>
+        <option value="today">Hôm nay</option>
+        <option value="upcoming">Sắp tới</option>
+        <option value="done">Đã hoàn thành</option>
+      </select>
+    </div>
+    <ul id="task-list" class="list-group"></ul>
+
+    <!-- Nút quay lại -->
+    <div class="mt-4 text-start">
+      <button class="btn btn-secondary" onclick="goBack()">⬅ Quay lại trang chủ</button>
+    </div>
+  </section>
+
+
+  <!-- Trang phụ: Nghe nhạc -->
+  <div id="subpage-music" class="subpage hidden">
+    <div class="row justify-content-center my-4">
+      <!-- Trình phát nhạc to hơn -->
+      <div class="col-lg-8 col-md-8">
+        <div class="card shadow music-card">
+          <div class="card-body">
+            <h5 class="card-title text-center mb-3">🎵 Trình phát nhạc</h5>
+            <div class="d-flex flex-column align-items-center mb-3">
+              <span id="current-song" class="fw-bold mb-2">Chưa chọn bài hát</span>
+              <audio id="audio-player" class="w-100 mb-2" controls style="border-radius: 8px;"></audio>
+            </div>
+            <div class="d-flex justify-content-center align-items-center gap-3 mb-3">
+              <button id="prev-btn" class="btn btn-outline-secondary rounded-circle"><i class="bi bi-skip-start-fill"></i></button>
+              <button id="play-btn" class="btn btn-primary rounded-circle"><i class="bi bi-play-fill"></i></button>
+              <button id="next-btn" class="btn btn-outline-secondary rounded-circle"><i class="bi bi-skip-end-fill"></i></button>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-volume-up"></i>
+              <input type="range" id="volume-control" min="0" max="1" step="0.01" value="1" class="form-range" style="width: 100px;" />
+              <i class="bi bi-speedometer2 ms-3"></i>
+              <select id="playback-rate" class="form-select form-select-sm" style="width: 70px;">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+            </div>
+            <ul id="music-list" class="list-group mb-2"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <div class="card shadow music-card">
+          <div class="card-body">
+            <h5 class="card-title">📂 Quản lý nhạc</h5>
+            <div class="mb-2">
+              <label for="file-upload" class="form-label">🗂️ Chọn bài hát:</label>
+              <input type="file" id="file-upload" accept="audio/*" multiple class="form-control" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 text-start">
+        <button class="btn btn-secondary" onclick="goBack()">⬅ Quay lại trang chủ</button>
+      </div>
+    </div>
+  </div>
+
+    </section>
+    <script>
+      // Hiển thị danh sách nhiệm vụ ở mục chính khi trang load
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof renderNotePreviewList === 'function') {
+          renderNotePreviewList();
+        }
+      });
+    </script>
+
+
+  <!-- Trang phụ: Sơ đồ tư duy -->
+  <div id="subpage-mindmap" class="subpage hidden">
+    <h4>🧠 Sơ đồ tư duy</h4>
+    <div class="mindmap-wrapper">
+      <iframe src="excalidraw.html" class="mindmap-frame"></iframe>
+    </div>
+    <div class="mt-3 text-start">
+      <button class="btn btn-secondary" onclick="goBack()">⬅ Quay lại trang chủ</button>
+    </div>
+  </div>
+
+
+  <script>
+    // Áp dụng dark mode khi trang load (nếu đã được bật trước đó)
+    document.addEventListener("DOMContentLoaded", function () {
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+      }
+    });
+  </script>
+
+  <!-- Modal xem ảnh -->
+  <div id="image-modal" class="modal" onclick="closeImageModal()">
+    <span class="modal-close" onclick="closeImageModal()">×</span>
+    <img id="modal-image" class="modal-content" />
+  </div>
+
+    <!-- Scripts -->
+    <script src="jx/paint.js"></script>
+    <script src="jx/notes.js"></script>
+    <script src="jx/music.js"></script>
+    <script src="jx/todolist.js"></script>
+    <script src="jx/mascot.js"></script>
+    <script src="jx/background.js"></script>
+  </body>
+  </html>

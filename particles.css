@@ -1,0 +1,149 @@
+/* Reset mặc định và cấu hình nền particles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: transparent;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+}
+
+/* Wrapper căn giữa form */
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Form đăng ký/login chung */
+.login-box {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* Icon trên form */
+.login-box .icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* Ô input */
+.login-box .form-group {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  outline: none;
+}
+
+.login-box input::placeholder {
+  color: #ccc;
+}
+
+/* Nút submit */
+.login-box .submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, #a18cd1, #fbc2eb);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-box .submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* Link chuyển trang */
+.login-box .switch-page {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.login-box .switch-page a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.login-box {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Dòng báo lỗi */
+#error-message {
+  color: #ff4d4d; /* đỏ tươi */
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Link trắng cho extra options */
+.extra-options .extra-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.extra-options .extra-link:hover {
+  text-decoration: underline;
+  color: #65f5e2; /* vàng sáng khi hover */
+}
+
+
+  /* Đổi màu dòng báo lỗi */
+  .error-message {
+    color: #ff4d4d;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* Đổi màu liên kết phụ thành trắng */
+  .extra-link {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .extra-link:hover {
+    text-decoration: underline;
+    color: #ffd700;
+  }
